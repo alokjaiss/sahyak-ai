@@ -13,7 +13,7 @@ It answers visitors in **Hindi and English** from the business's own content, ci
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-<img src="docs/screenshots/widget-demo.png" alt="Sahayak chat widget on a demo dental clinic website: answering prices, capturing a lead and handing off to WhatsApp" width="880" />
+<img src="docs/screenshots/widget-demo.gif" alt="Sahayak chat widget on a demo dental clinic website: answering a Hindi price question with a citation, giving Sunday timings, and capturing a callback lead" width="880" />
 
 </div>
 
@@ -27,6 +27,8 @@ It answers visitors in **Hindi and English** from the business's own content, ci
 <!-- That's the whole integration: works on WordPress, Shopify, Wix, Webflow or plain HTML -->
 <script src="https://your-sahayak.app/widget.js" data-site-key="pk_..." async></script>
 ```
+
+**Jump to:** [Quick start](#-quick-start-no-api-keys-no-database-needed) · [Use it from your AI agent](#-use-it-from-your-ai-coding-agent) · [Architecture](#%EF%B8%8F-architecture) · [Evaluation](#-evaluation) · [Contributing](#-contributing)
 
 ## Why I built this
 
@@ -87,6 +89,18 @@ Click **Deploy to Render** above: it runs the demo clinic with a fixed dashboard
 docker compose up --build
 docker compose exec api node apps/api/dist/scripts/seed.js
 ```
+
+## 🤖 Use it from your AI coding agent
+
+Sahayak ships with an agent skill, [`skills/sahayak-website-assistant/SKILL.md`](skills/sahayak-website-assistant/SKILL.md), in the open SKILL.md format. It walks an agent through the whole setup: run the server, create a site, import the business's website, test answers in Hindi and English, paste the widget into WordPress, Shopify, Wix, Webflow, Next.js or plain HTML, and deploy.
+
+```bash
+# Claude Code (personal skills folder); other SKILL.md agents use their own skills folder
+git clone --depth 1 https://github.com/alokjaiss/sahyak-ai.git /tmp/sahyak-ai
+mkdir -p ~/.claude/skills && cp -r /tmp/sahyak-ai/skills/sahayak-website-assistant ~/.claude/skills/
+```
+
+Then ask your agent: *"Add a Hindi and English assistant to my clinic's website, example.com"*.
 
 ## 🏗️ Architecture
 
@@ -190,6 +204,14 @@ curl -N localhost:8787/v1/chat -H "x-site-key: pk_..." -H "content-type: applica
 - [ ] Voice input for Hindi speakers
 - [ ] Per-tenant usage metering and billing
 
+## 🤝 Contributing
+
+Contributions are welcome, from typo fixes to new LLM providers. Start with an issue labelled [good first issue](https://github.com/alokjaiss/sahyak-ai/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md). Releases and changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+**Want Sahayak on your business's website, a custom integration, or to partner on it?** Open an [issue](https://github.com/alokjaiss/sahyak-ai/issues/new) or message me on [LinkedIn](https://www.linkedin.com/in/alokjais/).
+
+If this project is useful to you, a ⭐ helps other developers find it.
+
 ## 🛠️ Tech stack
 
 **Backend:** Node.js 22, TypeScript (strict), Express 5, Zod, Pino · **AI:** Anthropic SDK, OpenAI SDK, RAG, tool calling, SSE streaming · **Data:** PostgreSQL 16, pgvector (HNSW), full-text search, PGlite · **Frontend:** React 19, Vite, vanilla-TS widget with Shadow DOM · **Quality:** Vitest, Supertest, ESLint, eval harness · **DevOps:** Docker (multi-stage), Docker Compose, GitHub Actions
@@ -202,6 +224,7 @@ apps/web        React dashboard (served by the API in production)
 packages/widget Embeddable chat widget (IIFE bundle)
 data/demo       Knowledge base for the fictional demo clinic
 evals           Eval dataset and latest results
+skills          Agent skill (SKILL.md) for setting Sahayak up from Claude Code, Codex, Cursor and others
 ```
 
 ---
