@@ -1,7 +1,7 @@
 {
   "name": "sahayak-ai",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open-source, embeddable AI assistant for business websites: RAG over your site, Hindi/English, lead capture and WhatsApp handoff.",
   "license": "MIT",
   "type": "module",
